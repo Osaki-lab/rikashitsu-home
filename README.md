@@ -6,4 +6,4 @@
 - **公開URL:** https://rikashitsuniirukedo.vercel.app
 - **中身:** `index.html` 1枚。やわらかポップなデザイン（名前・顔写真は出さない）
 - **使っている道具:** HTML・CSS / Google Fonts（Zen Maru Gothic） / Vercel（公開）
-- **最終更新:** 2026-11-14
+- **最終更新:** 2026-11-22
