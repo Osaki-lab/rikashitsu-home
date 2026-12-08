@@ -190,6 +190,51 @@
   .values h3 { margin: 6px 0 6px; font-size: 1.15rem; font-weight: 900; }
   .values p { margin: 0; color: var(--sub); font-size: .95rem; }
 
+  /* 毎日1アプリ */
+  .chips a.d { border: 2px solid var(--sun); }
+  .doing a { color: inherit; text-decoration-color: var(--peach); text-underline-offset: 3px; }
+  .apps { padding: 0 0 72px; }
+  .apps-head { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 0 0 28px; }
+  .flask-meter svg { width: 84px; height: 105px; display: block; }
+  #liquid { transition: transform 1.6s cubic-bezier(.2,.8,.2,1); }
+  .count-big { font-weight: 900; font-size: clamp(3rem, 10vw, 4.5rem); line-height: 1; }
+  .count-big small { font-size: .3em; margin-left: .2em; color: var(--sub); }
+  .count-note { margin: 6px 0 0; color: var(--sub); font-size: .9rem; }
+  .count-note .nb { display: inline-block; }
+  .app-card {
+    position: relative; display: flex; flex-direction: column; background: var(--card); border-radius: 28px;
+    padding: 22px; box-shadow: var(--shadow); overflow: hidden; transition: transform .25s;
+  }
+  .app-card:hover { transform: translateY(-5px); }
+  .app-card .a-top { display: flex; align-items: center; gap: 14px; }
+  .app-icon { flex: none; width: 60px; height: 60px; border-radius: 20px; display: grid; place-items: center; font-size: 30px; }
+  .app-day { font-weight: 900; font-size: .75rem; letter-spacing: .15em; color: var(--sub); }
+  .app-card h3 { margin: 0; font-size: 1.2rem; font-weight: 900; line-height: 1.4; }
+  .app-card p { margin: 12px 0 16px; color: var(--sub); font-size: .93rem; flex: 1; }
+  .app-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .app-links a {
+    text-decoration: none; font-weight: 700; font-size: .88rem; padding: 9px 16px; border-radius: 999px; min-height: 40px;
+    display: inline-flex; align-items: center;
+  }
+  .app-links .open { background: var(--ink); color: var(--bg); }
+  .app-links .code { color: var(--ink); border: 2px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+  .app-card.featured { padding: 30px; margin-bottom: 22px; border: 3px solid var(--sun); }
+  .app-card.featured::before {
+    content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; right: -80px; top: -110px;
+    background: color-mix(in srgb, var(--sun) 28%, transparent);
+  }
+  .app-card.featured > * { position: relative; }
+  .app-card.featured .app-icon { width: 84px; height: 84px; font-size: 44px; border-radius: 26px; }
+  .app-card.featured h3 { font-size: clamp(1.4rem, 4vw, 1.9rem); }
+  .app-card.featured p { font-size: 1rem; color: var(--ink); }
+  .new-badge {
+    display: inline-block; background: var(--sun); color: #3b3355; font-weight: 900; font-size: .75rem;
+    letter-spacing: .12em; padding: 3px 12px; border-radius: 999px; margin-bottom: 12px; align-self: flex-start;
+  }
+  .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .apps-more { text-align: center; margin: 26px 0 0; }
+  .apps-more a { color: var(--sub); font-weight: 700; }
+
   footer { text-align: center; color: var(--sub); font-size: .85rem; padding: 0 0 40px; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -207,6 +252,7 @@
       <a class="logo" href="#top">🧪 理科室から</a>
       <nav aria-label="メニュー">
         <a href="#faces">3つの顔</a>
+        <a href="#apps">毎日1アプリ</a>
         <a href="#values">大切にしていること</a>
       </nav>
     </div>
@@ -217,11 +263,12 @@
       <div class="flask" aria-hidden="true">🧪</div>
       <span class="eyebrow">SCIENCE ROOM PROFILE</span>
       <h1>理科室から、<br><span class="hl">3つの顔</span>で。</h1>
-      <p class="lead"><span class="nb">授業をする人。</span><span class="nb">学びを広げる人。</span><span class="nb">曲をつくる人。</span><br>ぜんぶ、ひとりの理科の先生です。</p>
+      <p class="lead"><span class="nb">授業をする人。</span><span class="nb">学びを広げる人。</span><span class="nb">曲とアプリをつくる人。</span><br>ぜんぶ、ひとりの理科の先生です。</p>
       <nav class="chips" aria-label="3つの顔">
         <a class="t" href="#teacher">🔬 理科教師</a>
         <a class="a" href="#ade">💡 ADE &amp; APLS</a>
         <a class="r" href="#artist">🎧 理科室にいるけど</a>
+        <a class="d" href="#apps">🧩 毎日1アプリ</a>
       </nav>
     </header>
 
@@ -255,10 +302,31 @@
           <h2>理科室にいるけど</h2>
           <div class="sub">Science Teacher Artist</div>
           <span class="secret">👤 顔出しなしで活動中</span>
-          <p>生成AIを使って、理科の曲をリリース。地方アイドルへの楽曲提供も。理科室から、音楽を届けています。</p>
-          <div class="doing"><p class="doing-title">こんなことをしています</p><ul><li>生成AIを使った理科の曲づくり・リリース</li><li>地方アイドルへの楽曲提供</li><li>顔を出さずに音楽で表現</li></ul></div>
-          <ul class="tags"><li>生成AI</li><li>理科の曲</li><li>楽曲提供</li></ul>
+          <p>生成AIを使って、理科の曲と小さなアプリをつくっています。地方アイドルへの楽曲提供も。理科室から、音楽と道具を届けています。</p>
+          <div class="doing"><p class="doing-title">こんなことをしています</p><ul><li>生成AIを使った理科の曲づくり・リリース</li><li>地方アイドルへの楽曲提供</li><li><a href="#apps">毎日1つ、アプリを公開</a>（学校や暮らしの「困った」から）</li><li>顔を出さずに表現</li></ul></div>
+          <ul class="tags"><li>生成AI</li><li>理科の曲</li><li>楽曲提供</li><li>毎日1アプリ</li></ul>
         </article>
+      </section>
+
+      <section id="apps" class="apps" style="scroll-margin-top:80px">
+        <h2 class="section-title">毎日1アプリ</h2>
+        <p class="section-lead">2026年12月4日から、毎日ひとつ。理科室で生まれた小さな道具たち。</p>
+        <div class="apps-head">
+          <div class="flask-meter" aria-hidden="true">
+            <svg viewBox="0 0 80 100"><defs><clipPath id="fl"><path d="M30 6h20v30l24 50a8 8 0 0 1-7 12H13a8 8 0 0 1-7-12l24-50z"/></clipPath></defs>
+              <g clip-path="url(#fl)"><rect x="0" y="0" width="80" height="100" fill="var(--card)"/><rect id="liquid" x="0" y="0" style="transform:translateY(100px)" width="80" height="100" fill="var(--sun)"/>
+              <circle cx="30" cy="80" r="3" fill="#fff" opacity=".7"/><circle cx="48" cy="70" r="2" fill="#fff" opacity=".7"/></g>
+              <path d="M30 6h20v30l24 50a8 8 0 0 1-7 12H13a8 8 0 0 1-7-12l24-50z" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M26 6h28" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="counter">
+            <div class="count-big"><span id="dayNum">0</span><small>日目</small></div>
+            <p id="countNote" class="count-note"></p>
+          </div>
+        </div>
+        <div id="appFeatured"></div>
+        <div class="app-grid" id="appGrid"></div>
+        <p class="apps-more"><a href="https://github.com/Osaki-lab?tab=repositories" target="_blank" rel="noopener">GitHub でコードも公開しています →</a></p>
       </section>
 
       <section id="values" style="scroll-margin-top:80px">
@@ -266,7 +334,7 @@
         <p class="section-lead">3つの顔に共通する、ひとつの軸。</p>
         <ul class="values">
           <li><div class="v-icon" aria-hidden="true">❓</div><h3>「なぜ？」を楽しむ</h3><p>わからないことは、おもしろいことの入り口。疑問を大事にします。</p></li>
-          <li><div class="v-icon" aria-hidden="true">🛠️</div><h3>やってみる</h3><p>実験も、新しい道具も、曲づくりも。まず手を動かして確かめます。</p></li>
+          <li><div class="v-icon" aria-hidden="true">🛠️</div><h3>やってみる</h3><p>実験も、新しい道具も、曲やアプリづくりも。まず手を動かして確かめます。</p></li>
           <li><div class="v-icon" aria-hidden="true">🤝</div><h3>一緒に広げる</h3><p>教室の外の人とも、学びのおもしろさを分かち合います。</p></li>
         </ul>
       </section>
@@ -281,5 +349,49 @@
 
     <footer>© 2026 理科室にいるけど</footer>
   </div>
+<script>
+  // 毎日1アプリ：公開したらここに1行足す（新しいものを下に）
+  const APPS = [
+    { day: 1, date: "2026-12-04", name: "学校の案内係", icon: "🧭", color: "var(--mint)", repo: "gakko-annai", url: "https://gakko-annai.vercel.app",
+      desc: "新しく来た先生の「これってどうするの？」に、職員ハンドブックの根拠つきで答える案内係。" },
+    { day: 2, date: "2026-12-05", name: "ピンチヒッター", icon: "⚾", color: "var(--lav)", repo: "pinch-hitter", url: "https://pinch-hitter-rikashitsu.vercel.app",
+      desc: "出張やお休みのとき、そのコマに入れる代打の先生を時間割から探して、連絡文まで作ります。" },
+    { day: 3, date: "2026-12-06", name: "スマホの門番くん", icon: "😈", color: "var(--peach)", repo: "sumaho-monban", url: "https://sumaho-monban.vercel.app",
+      desc: "小悪魔の門番くんが出す理科の問題に正解しないと、SNSが開けない。ちょっと立ち止まるためのアプリ。" },
+    { day: 4, date: "2026-12-07", name: "ユニクエコロシアム", icon: "⚔️", color: "var(--sun)", repo: "uniquest-colosseum", url: "https://uniquest-colosseum.vercel.app",
+      desc: "「単位・物理量」から生まれた推しキャラを戦わせる、理科のバトルロワイヤル。" },
+    { day: 5, date: "2026-12-08", name: "すくすく相棒くん", icon: "🌱", color: "var(--mint)", repo: "sukusuku-aibou", url: "https://sukusuku-aibou.vercel.app",
+      desc: "健康ログを読みこむと、記録に合わせて相棒キャラが育つ。数値の良し悪しではなく「記録した」ことで育ちます。" },
+  ];
+  const GOAL = { day: 28, label: "12/31" };
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const card = (a, featured) => `
+    <article class="app-card${featured ? " featured" : ""}">
+      ${featured ? '<span class="new-badge">NEW ・ きょうの1アプリ</span>' : ""}
+      <div class="a-top">
+        <div class="app-icon" style="background:${a.color}" aria-hidden="true">${a.icon}</div>
+        <div><div class="app-day">DAY ${String(a.day).padStart(2, "0")} ・ ${a.date.slice(5).replace("-", "/")}</div><h3>${esc(a.name)}</h3></div>
+      </div>
+      <p>${esc(a.desc)}</p>
+      <div class="app-links">
+        <a class="open" href="${a.url}" target="_blank" rel="noopener">アプリをひらく</a>
+        <a class="code" href="https://github.com/Osaki-lab/${a.repo}" target="_blank" rel="noopener">コードを見る</a>
+      </div>
+    </article>`;
+  const list = [...APPS].sort((x, y) => y.day - x.day);
+  document.getElementById("appFeatured").innerHTML = card(list[0], true);
+  document.getElementById("appGrid").innerHTML = list.slice(1).map(a => card(a, false)).join("");
+  const latest = list[0].day;
+  document.getElementById("countNote").innerHTML = `<span class="nb">${APPS.length}個のアプリを公開中</span> ・ <span class="nb">${GOAL.label}まであと${Math.max(0, GOAL.day - latest)}日</span>`;
+  // 数字とフラスコの液をアニメーション
+  const liquid = document.getElementById("liquid"), num = document.getElementById("dayNum");
+  const io = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return; io.disconnect();
+    liquid.style.transform = `translateY(${100 - Math.min(1, latest / GOAL.day) * 92}px)`;
+    let n = 0; const t = setInterval(() => { num.textContent = ++n; if (n >= latest) clearInterval(t); }, 90);
+  });
+  io.observe(num);
+</script>
 </body>
 </html>
