@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>理科室にいるけど｜ことばで、つくる。</title>
+<meta name="description" content="アプリも、歌も、教材も。理科の先生が、AIに言葉で頼みながら毎日ひとつアプリを公開しています。おしえば・note・理科のうたもここから。">
+<meta name="theme-color" content="#0a1428">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="理科室にいるけど">
+<meta property="og:url" content="https://rikashitsuniirukedo.vercel.app/">
+<meta property="og:title" content="理科室にいるけど｜ことばで、つくる。">
+<meta property="og:description" content="アプリも、歌も、教材も。毎日ひとつ、理科室から新しいアプリ。">
+<meta property="og:image" content="https://rikashitsuniirukedo.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ことばで、つくる。理科室にいるけど">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a1428'/><path d='M40 18h20M43 18v24L24 78q-3 8 6 8h40q9 0 6-8L57 42V18' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/><path d='M37 60h26l9 17q1 4-3 4H31q-4 0-3-4z' fill='%235df2c5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0a1428; --panel: #13213f; --panel2: #1a2c52; --line: #2c4170;
+  --ink: #fff; --sub: #b4c3e2; --mint: #5df2c5; --blue: #4a9dff; --red: #ff5d78; --sun: #ffd166; --dark: #08281f;
+  /* アプリの色（APPS の color で使う） */
+  --lav: #a99cf2; --peach: #ff9f8a;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif; font-weight: 500; line-height: 1.75; overflow-x: clip; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 16px; }
+.logo { font-weight: 900; text-decoration: none; white-space: nowrap; }
+.topbar nav { display: flex; gap: 4px; }
+.topbar nav a { text-decoration: none; font-weight: 700; font-size: .9rem; color: var(--sub); padding: 10px; }
+.topbar nav a:hover { color: var(--mint); }
+
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 20px; padding: 46px 0 60px; }
+.hero h1 { margin: 0; font-weight: 900; font-size: clamp(3.3rem, 9.4vw, 6.6rem); line-height: 1.14; letter-spacing: -.01em; }
+.hero h1 em { font-style: normal; color: var(--mint); display: block; }
+.hero .lead { font-size: clamp(1.05rem, 2.6vw, 1.3rem); font-weight: 700; margin: 18px 0 26px; }
+.cta { display: inline-flex; align-items: center; gap: 14px; background: var(--mint); color: var(--dark); text-decoration: none; border-radius: 18px; padding: 14px 24px 14px 16px; font-weight: 900; font-size: 1.15rem; line-height: 1.35; transition: transform .2s; }
+.cta:hover { transform: translateY(-3px); }
+.cta .ico { flex: none; width: 54px; height: 54px; border-radius: 14px; background: #fff; display: grid; place-items: center; font-size: 30px; }
+.cta small { display: block; font-size: .78rem; font-weight: 700; }
+.lab { width: 100%; max-width: 440px; margin: 0 auto; display: block; overflow: visible; }
+.lab .f1, .lab .f2, .lab .f3 { animation: float 5s ease-in-out infinite; }
+.lab .f2 { animation-delay: -1.7s; } .lab .f3 { animation-delay: -3.2s; }
+.lab .bub { animation: rise 4s linear infinite; } .lab .bub.b2 { animation-delay: -1.4s; } .lab .bub.b3 { animation-delay: -2.7s; }
+@keyframes float { 50% { transform: translateY(-12px); } }
+@keyframes rise { 0% { transform: translateY(26px); opacity: 0; } 25% { opacity: .9; } 100% { transform: translateY(-46px); opacity: 0; } }
+
+section { scroll-margin-top: 70px; }
+#seasonLead, .ptable-note, .app-card p, .about p { word-break: auto-phrase; }
+.links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+.tile { position: relative; background: var(--panel); border-radius: 20px; padding: 20px 22px; text-decoration: none; display: grid; grid-template-columns: 44px 1fr; gap: 2px 14px; align-items: center; }
+a.tile { transition: background .2s; } a.tile:hover { background: var(--panel2); }
+.tile svg { grid-row: 1 / 3; width: 44px; height: 44px; }
+.tile b { font-size: 1.25rem; font-weight: 900; line-height: 1.3; }
+.tile span { color: var(--sub); font-size: .9rem; line-height: 1.5; }
+.tile .soon { position: absolute; top: 14px; right: 16px; background: var(--sun); color: #3a2a00; font-weight: 900; font-size: .75rem; border-radius: 999px; padding: 2px 10px; }
+.sns { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 84px; padding: 0; list-style: none; }
+.sns a { display: block; text-decoration: none; font-weight: 700; border: 2px solid var(--line); border-radius: 999px; padding: 8px 18px; }
+.sns a:hover { border-color: var(--mint); color: var(--mint); }
+
+.apps { padding: 0 0 84px; }
+.section-title { font-size: 1.1rem; font-weight: 900; margin: 0 0 6px; text-align: center; color: var(--mint); }
+.season-tag { display: table; margin: 0 auto 6px; font-weight: 900; font-size: .95rem; color: var(--sub); }
+.season-head { text-align: center; font-weight: 900; font-size: clamp(2rem, 7.6vw, 3.6rem); line-height: 1.25; margin: 0 0 10px; }
+#seasonLead { text-align: center; color: var(--sub); margin: 0 0 30px; text-wrap: balance; }
+.apps-head { display: flex; align-items: center; justify-content: center; gap: 24px; margin: 0 0 28px; }
+.flask-meter svg { width: 92px; height: 115px; display: block; }
+#liquid { transition: transform 1.6s cubic-bezier(.2, .8, .2, 1); }
+.count-big { font-weight: 900; font-size: clamp(3.4rem, 12vw, 5.4rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.count-big .d { font-size: .36em; margin-right: .25em; }
+.count-big small { font-size: .3em; margin-left: .2em; color: var(--sub); }
+.count-note { margin: 8px 0 0; color: var(--sub); font-size: .95rem; }
+.count-note .nb { display: block; }
+#drop { opacity: 0; }
+.s1 #drop { animation: drip 2.6s ease-in 5; }
+@keyframes drip { 0% { opacity: 1; transform: translateY(0); } 55% { opacity: 1; transform: translateY(80px); } 56%, 100% { opacity: 0; transform: translateY(80px); } }
+.shelf { display: flex; align-items: center; gap: 12px; width: fit-content; margin: 0 auto 30px; padding: 10px 22px 0; border-bottom: 5px solid var(--line); font-size: .9rem; color: var(--sub); }
+.shelf svg { width: 38px; height: 48px; display: block; }
+.shelf b { display: block; color: var(--ink); }
+/* 100日の周期表（横18列。スマホでも全体がひと目で入る大きさ） */
+.ptable { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); gap: 4px; margin: 0 auto 16px; }
+.ptable > * { position: relative; min-width: 0; line-height: 1; aspect-ratio: 1; border-radius: 6px; display: grid; place-items: center; font-weight: 700; font-size: 1rem; text-decoration: none; color: var(--sub); background: var(--panel); }
+.ptable i { position: absolute; top: 3px; left: 4px; font-style: normal; font-weight: 700; font-size: .6rem; }
+.ptable a { font-size: 1.6rem; padding-top: .3em; }
+.ptable a i { color: #1b2046; }
+.ptable .latest { outline: 3px solid var(--sun); outline-offset: 1px; z-index: 1; }
+.ptable .later { background: none; box-shadow: inset 0 0 0 1px var(--line); color: #8397c2; }
+.ptable .mark { background: none; font-size: .7rem; }
+.ptable-note { text-align: center; text-wrap: balance; color: var(--sub); font-size: .9rem; margin: 0 0 34px; }
+.ptable-note b { color: var(--ink); font-size: 1.1rem; }
+.apps [hidden] { display: none; }
+
+.app-card { display: flex; flex-direction: column; background: var(--panel); border-radius: 20px; padding: 22px; scroll-margin-top: 78px; }
+.app-card.jump { outline: 4px solid var(--mint); outline-offset: 3px; }
+.a-top { display: flex; align-items: center; gap: 14px; }
+.app-icon { flex: none; width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; font-size: 30px; }
+.app-day { font-weight: 700; font-size: .8rem; color: var(--sub); }
+.app-card h3 { margin: 0; font-size: 1.2rem; font-weight: 900; line-height: 1.4; }
+.app-card p { margin: 12px 0 16px; color: var(--sub); font-size: .94rem; flex: 1; }
+.app-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.app-links a { text-decoration: none; font-weight: 700; font-size: .92rem; border-radius: 12px; padding: 9px 16px; }
+.app-links .open { background: var(--mint); color: var(--dark); }
+.app-links .code { color: var(--sub); box-shadow: inset 0 0 0 2px var(--line); }
+.featured { padding: 30px; margin-bottom: 20px; background: var(--panel2); }
+.featured .app-icon { width: 92px; height: 92px; font-size: 50px; border-radius: 24px; }
+.featured h3 { font-size: clamp(1.5rem, 5vw, 2.2rem); }
+.featured p { font-size: 1.05rem; color: var(--ink); }
+.new-badge { align-self: flex-start; background: var(--sun); color: #3a2a00; font-weight: 900; font-size: .82rem; border-radius: 999px; padding: 3px 14px; margin-bottom: 16px; }
+.app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.app-grid:not(.all) > :nth-child(n+7) { display: none; }
+.more { display: block; margin: 24px auto 0; font: inherit; font-weight: 900; color: var(--ink); background: none; border: 2px solid var(--mint); border-radius: 14px; padding: 12px 28px; cursor: pointer; }
+.more:hover { background: var(--mint); color: var(--dark); }
+
+.about { background: var(--panel); border-radius: 28px; padding: 40px; margin-bottom: 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; }
+.about h2 { margin: 0 0 0 -.5em; font-weight: 900; font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.35; }
+.about p { margin: 0 0 12px; }
+.about .cred { color: var(--sub); font-size: .9rem; }
+footer { text-align: center; color: var(--sub); font-size: .88rem; padding: 0 0 44px; }
+
+@media (max-width: 760px) {
+  .topbar nav a { padding: 10px 7px; font-size: .84rem; }
+  .hero { grid-template-columns: 1fr; gap: 6px; padding: 26px 0 40px; }
+  .hero h1 { font-size: min(17vw, 5.6rem); }
+  .lab { max-width: 270px; order: 2; margin-top: 14px; }
+  .cta { display: flex; }
+  .links { grid-template-columns: 1fr; gap: 10px; }
+  .sns { margin-bottom: 64px; }
+  .apps { padding-bottom: 60px; }
+  .ptable { gap: 2px; margin-inline: -12px; }
+  .ptable > * { border-radius: 4px; font-size: clamp(.5rem, 2.3vw, .95rem); }
+  .ptable a { font-size: clamp(.7rem, 3.4vw, 1.3rem); padding: 0; }
+  .ptable i { display: none; }
+  .ptable .latest { outline-width: 2px; }
+  .ptable .mark { font-size: .55rem; }
+  .featured { padding: 24px 20px; }
+  .featured .app-icon { width: 72px; height: 72px; font-size: 38px; border-radius: 18px; }
+  .about { grid-template-columns: 1fr; padding: 28px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <a class="logo" href="#top">理科室にいるけど</a>
+  <nav aria-label="メニュー"><a href="#apps">アプリ</a><a href="#links">リンク</a><a href="#about">つくる人</a></nav>
+</div></div>
+
+<div class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <h1>ことばで、<em>つくる。</em></h1>
+      <p class="lead">アプリも、歌も、教材も。<br>理科の先生が、毎日ひとつ公開中。</p>
+      <a class="cta" id="cta" href="#apps"></a>
+    </div>
+    <svg class="lab" viewBox="0 0 400 400" role="img" aria-label="光るフラスコから、音符・アプリ・きょうの作品が飛び出している絵">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#2f8f9b" stop-opacity=".6"/><stop offset="1" stop-color="#0a1428" stop-opacity="0"/></radialGradient>
+        <linearGradient id="liq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5df2c5"/><stop offset="1" stop-color="#4a9dff"/></linearGradient>
+        <clipPath id="body"><path d="M168 172h64v54l66 118q12 26-18 26H120q-30 0-18-26l66-118z"/></clipPath>
+      </defs>
+      <circle cx="200" cy="280" r="190" fill="url(#glow)"/>
+      <g clip-path="url(#body)">
+        <path d="M90 282q55-26 110 0t110 0v100H90z" fill="url(#liq)"/>
+        <g fill="#fff"><circle class="bub" cx="160" cy="336" r="9"/><circle class="bub b2" cx="214" cy="326" r="6"/><circle class="bub b3" cx="246" cy="342" r="11"/></g>
+      </g>
+      <path d="M156 172h88M168 172v54l-66 118q-12 26 18 26h160q30 0 18-26l-66-118v-54" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="f1"><circle cx="82" cy="112" r="46" fill="#ff5d78"/><path d="M70 132V94l34-8v36" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><circle cx="62" cy="132" r="9" fill="#fff"/><circle cx="96" cy="122" r="9" fill="#fff"/></g>
+      <g class="f2"><g transform="rotate(7 200 74)"><rect x="162" y="16" width="78" height="118" rx="14" fill="#fff"/><rect x="173" y="30" width="56" height="24" rx="5" fill="#4a9dff"/><rect x="173" y="63" width="56" height="9" rx="4.500" fill="#cfdcf5"/><rect x="173" y="80" width="56" height="9" rx="4.500" fill="#cfdcf5"/><rect x="173" y="101" width="56" height="19" rx="6" fill="#5df2c5"/></g></g>
+      <g class="f3"><g transform="rotate(-6 322 122)"><rect x="276" y="76" width="92" height="92" rx="24" fill="#ffd166"/><text id="labIcon" x="322" y="140" font-size="52" text-anchor="middle"></text></g></g>
+    </svg>
+  </header>
+
+  <main>
+    <section id="links" aria-label="教材・読みもの・音楽・SNS">
+      <div class="links" id="tiles"></div>
+      <ul class="sns" id="sns"></ul>
+    </section>
+
+    <section id="apps" class="apps">
+      <h2 class="section-title">毎日1アプリ</h2>
+      <span class="season-tag" id="seasonTag"></span>
+      <p class="season-head" id="seasonHead"></p>
+      <p id="seasonLead"></p>
+      <div class="apps-head" id="appsHead">
+        <div class="flask-meter" aria-hidden="true">
+          <svg viewBox="0 0 80 100"><defs><clipPath id="fl"><path d="M30 6h20v30l24 50a8 8 0 0 1-7 12H13a8 8 0 0 1-7-12l24-50z"/></clipPath></defs>
+            <g clip-path="url(#fl)"><rect width="80" height="100" fill="#13213f"/><rect id="liquid" style="transform:translateY(100px)" width="80" height="100"/><path id="drop" d="M40 4c3 5 4 6 4 8a4 4 0 0 1-8 0c0-2 1-3 4-8z" fill="#5df2c5"/></g>
+            <path d="M30 6h20v30l24 50a8 8 0 0 1-7 12H13a8 8 0 0 1-7-12l24-50z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M26 6h28" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="count-big"><span class="d" id="dayD">DAY</span><span id="dayNum">0</span><small id="dayGoal"></small></div>
+          <p id="countNote" class="count-note"></p>
+        </div>
+      </div>
+      <div class="shelf" id="shelf" hidden>
+        <svg viewBox="0 0 80 100" aria-hidden="true"><path d="M30 6h20v30l24 50a8 8 0 0 1-7 12H13a8 8 0 0 1-7-12l24-50z" fill="#ffd166" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M26 6h28" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+        <div><b>SEASON 0 ・ 予備実験</b>30個、達成</div>
+      </div>
+      <div class="ptable" id="ptable" hidden></div>
+      <p class="ptable-note" id="ptableNote" hidden></p>
+      <div id="appFeatured"></div>
+      <div class="app-grid" id="appGrid"></div>
+      <button class="more" id="more" type="button"></button>
+    </section>
+
+    <section class="about" id="about">
+      <h2>「なぜ？」から、<br>はじめる。</h2>
+      <div>
+        <p>つくっているのは、顔を出さない理科の先生です。エンジニアではありません。AIに日本語で頼みながら、授業や暮らしの「なぜ？」と「困った」を、アプリや歌にしています。</p>
+        <p class="cred">Apple Distinguished Educator<br>Apple Professional Learning Specialist</p>
+      </div>
+    </section>
+  </main>
+  <footer>© <span id="year">2026</span> 理科室にいるけど</footer>
+</div>
+<script>
+  // ===== リンク =====
+  // おしえば・note は、公開したら url を入れるだけで「1/1 START」の札が消えて押せるようになる
+  const TILES = [
+    { name: "おしえば", text: "作り方を、いちから学ぶ教材", url: "", soon: "1/1 START",
+      icon: '<rect width="44" height="44" rx="12" fill="#5df2c5"/><path d="M9 14q7-3 13 1v18q-6-4-13-1zM35 14q-7-3-13 1v18q6-4 13-1z" fill="none" stroke="#08281f" stroke-width="3" stroke-linejoin="round"/>' },
+    { name: "note", text: "作ってみた話を、毎日ひとつ", url: "", soon: "1/1 START",
+      icon: '<rect width="44" height="44" rx="12" fill="#fff"/><path d="M12 32l2-8 14-14 6 6-14 14z" fill="none" stroke="#0a1428" stroke-width="3" stroke-linejoin="round"/>' },
+    { name: "理科のうた", text: "授業から生まれた曲を配信中", url: "https://www.youtube.com/channel/UCKJvKwLvNyE_fODFEbeWKYA",
+      icon: '<rect width="44" height="44" rx="12" fill="#ff5d78"/><path d="M17 30V14l14-3v16" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="30" r="4" fill="#fff"/><circle cx="28" cy="27" r="4" fill="#fff"/>' },
+  ];
+  const SNS = [
+    ["Instagram", "https://www.instagram.com/rikashitsu_ni_irukedo"],
+    ["Threads", "https://www.threads.com/@rikashitsu_ni_irukedo"],
+    ["X", "https://x.com/rikashitsu_ni_i"],
+    ["YouTube", "https://www.youtube.com/channel/UCKJvKwLvNyE_fODFEbeWKYA"],
+    ["GitHub", "https://github.com/Osaki-lab"],
+  ];
+  // 毎日1アプリ：公開したらここに1行足す（新しいものを下に）。2027-01-01からは s: 1 を付け、day は 1 から数え直す
+  const APPS = [
+    // はじまりの2個（毎日1アプリを始める前に作ったもの。通し番号の1・2個目）
+    { pre: 1, day: -1, date: "2026-11-14", name: "理科室にいるけど ホームページ", icon: "🧪", color: "var(--mint)", repo: "rikashitsu-home", url: "https://rikashitsuniirukedo.vercel.app",
+      desc: "いま見ている、このページ。アプリも、歌も、教材も、ここから。毎日1アプリの前に生まれた、はじまりの1個目。" },
+    { pre: 2, day: 0, date: "2026-11-14", name: "探究ナビ", icon: "🔎", color: "var(--lav)", repo: "inquiry-navi", url: "https://inquiry-navi-rust.vercel.app",
+      desc: "自分の問いを書くと、公開されている資料と、次にためせる「次の一手」を案内。はじまりの2個目。" },
+    { day: 1, date: "2026-12-04", name: "学校の案内係", icon: "🧭", color: "var(--mint)", repo: "gakko-annai", url: "https://gakko-annai.vercel.app",
+      desc: "新しく来た先生の「これってどうするの？」に、職員ハンドブックの根拠つきで答える案内係。" },
+    { day: 2, date: "2026-12-05", name: "ピンチヒッター", icon: "⚾", color: "var(--lav)", repo: "pinch-hitter", url: "https://pinch-hitter-rikashitsu.vercel.app",
+      desc: "出張やお休みのとき、そのコマに入れる代打の先生を時間割から探して、連絡文まで作ります。" },
+    { day: 3, date: "2026-12-06", name: "スマホの門番くん", icon: "😈", color: "var(--peach)", repo: "sumaho-monban", url: "https://sumaho-monban.vercel.app",
+      desc: "小悪魔の門番くんが出す理科の問題に正解しないと、SNSが開けない。ちょっと立ち止まるためのアプリ。" },
+    { day: 4, date: "2026-12-07", name: "ユニクエコロシアム", icon: "⚔️", color: "var(--sun)", repo: "uniquest-colosseum", url: "https://uniquest-colosseum.vercel.app",
+      desc: "「単位・物理量」から生まれた推しキャラを戦わせる、理科のバトルロワイヤル。" },
+    { day: 5, date: "2026-12-08", name: "すくすく相棒くん", icon: "🌱", color: "var(--mint)", repo: "sukusuku-aibou", url: "https://sukusuku-aibou.vercel.app",
+      desc: "健康ログを読みこむと、記録に合わせて相棒キャラが育つ。数値の良し悪しではなく「記録した」ことで育ちます。" },
+    { day: 6, date: "2026-12-09", name: "伝えるくん", icon: "📣", color: "var(--lav)", repo: "tsutaeru-kun", url: "https://tsutaeru-kun.vercel.app",
+      desc: "予定ごとに「伝えること・聞くこと」をカードに。本番直前にさっと見直して、伝えたらチェック。" },
+    { day: 7, date: "2026-12-10", name: "イライさばくん", icon: "🐟", color: "var(--peach)", repo: "sabaku-kun", url: "https://sabaku-kun.vercel.app",
+      desc: "依頼メールを貼ると「回答が要る／周知だけ／対応不要」と締切を見分けて、スプレッドシートに貼れる1行を作ります。" },
+    { day: 8, date: "2026-12-11", name: "かどうログくん", icon: "🪵", color: "var(--sun)", repo: "kadou-log-kun", url: "https://kadou-log-kun.vercel.app",
+      desc: "案件ボタンをタップして稼働時間を記録。報告先ごとに「何日に何時間」の表をコピーできます。カレンダーの予定からも読みこめます。" },
+    { day: 9, date: "2026-12-12", name: "段取りコンシェルジュ", icon: "🛎️", color: "var(--lav)", repo: "dandori-concierge", url: "https://dandori-concierge.vercel.app",
+      desc: "やることを貼ると「人に渡す・自分で仕上げる・帰りにやる」に分けて、時間割の空きコマに当てはめた1日の段取り表に。" },
+    { day: 10, date: "2026-12-13", name: "手続きすごろくくん", icon: "🎲", color: "var(--peach)", repo: "sugoroku-kun", url: "https://sugoroku-kun.vercel.app",
+      desc: "提出日をゴールに、手続きと「郵送待ち」をすごろくのマスに並べて逆算。いまどこのマスか・次の一手・よゆうが1画面で分かります。" },
+    { day: 11, date: "2026-12-14", name: "容量みはりくん", icon: "☁️", color: "var(--mint)", repo: "youryou-mihari-kun", url: "https://youryou-mihari-kun.vercel.app",
+      desc: "クラウドの容量と期限をメーターで見張り、赤くなったら「移す・消す・買う」を選ぶだけ。移すときは期限から逆算したお引っ越しの段取りも出します。" },
+    { day: 12, date: "2026-12-15", name: "つなぎ帳くん", icon: "🧶", color: "var(--peach)", repo: "tsunagi-cho-kun", url: "https://tsunagi-cho-kun.vercel.app",
+      desc: "「だれから・だれを紹介された・何の相談・次の一手」を1枚のカードに。返事待ちが何日たったかを色で知らせ、催促文の下書きも出します。" },
+    { day: 13, date: "2026-12-16", name: "じもと理科デザインくん", icon: "🏞️", color: "var(--mint)", repo: "jimoto-rika-design", url: "https://jimoto-rika-design.vercel.app",
+      desc: "小3〜中3の理科の全単元を、自分の地域の素材でデザイン。見方・考え方のナビと、単元展開のヒントつき。" },
+    { day: 14, date: "2026-12-17", name: "ポケット理科室くん", icon: "📱", color: "var(--lav)", repo: "pocket-rikashitsu", url: "https://pocket-rikashitsu.vercel.app",
+      desc: "スマホのセンサーが実験器具に。ふりこの周期・斜面の角度・音の高さ・光の明るさ・反応時間を、変える／同じにする／測るを決めて測れます。" },
+    { day: 15, date: "2026-12-18", name: "自由研究ガチャくん", icon: "🎰", color: "var(--sun)", repo: "jiyuu-kenkyu-gacha", url: "https://jiyuu-kenkyu-gacha.vercel.app",
+      desc: "ガチャを回すと冬休みの自由研究テーマが出てきます。変える／同じにする／測るがそろって、予想と日程を書けば計画をコピーできます。" },
+    { day: 16, date: "2026-12-19", name: "冬至のかげぼうしくん", icon: "☀️", color: "var(--sun)", repo: "touji-kagebou-kun", url: "https://touji-kagebou-kun.vercel.app",
+      desc: "日付・場所・時刻を変えると、太陽の高さと影の長さ・向きが変わります。冬至の影を東京・台湾・シドニー・北極圏など10地点と現在地でくらべ、1年の昼の長さもグラフで。" },
+    { day: 17, date: "2026-12-20", name: "元素カウントダウンくん", icon: "⚛️", color: "var(--lav)", repo: "genso-countdown-kun", url: "https://genso-countdown-kun.vercel.app",
+      desc: "新年まであと何日？を原子番号で数えるカウントダウン。あと12日なら12番マグネシウム。毎日1枚めくれる元素カードと周期表、あしたの元素クイズつき。" },
+    { day: 18, date: "2026-12-21", name: "プランくらべくん", icon: "🧮", color: "var(--sun)", repo: "plan-kurabe-kun", url: "https://plan-kurabe-kun.vercel.app",
+      desc: "料金プランを2〜4個ならべて「年に何回使うか」を選ぶと、1回あたりの値段といちばんお得なプランが分かります。回数でお得が入れかわる分かれ目もグラフで。" },
+    { day: 19, date: "2026-12-22", name: "問いのしわけくん", icon: "📮", color: "var(--mint)", repo: "toi-shiwake-kun", url: "https://toi-shiwake-kun.vercel.app",
+      desc: "探究の問いを入れて3つの質問に答えると、「しらべる・そだてる・ためす」の箱にしわけ。言いかえのヒントと、もっと深める次の問いの候補も出ます。" },
+    { day: 20, date: "2026-12-23", name: "聖夜のお月さまくん", icon: "🌕", color: "var(--sun)", repo: "seiya-otsukisama-kun", url: "https://seiya-otsukisama-kun.vercel.app",
+      desc: "今夜の月は、いつ・どっちに・どんな形？ 今年いちばん大きい満月のイブに、うさぎの模様や世界の月のかたむきをくらべよう。" },
+    { day: 21, date: "2026-12-24", name: "歌詞のたねくん", icon: "🌱", color: "var(--mint)", repo: "kashi-tane-kun", url: "https://kashi-tane-kun.vercel.app",
+      desc: "「蒸発」と「さよなら」。理科のことばとこころのことばを引くと、歌の書き出し4行が生まれます。続きを書くと芽が育ち、口ずさむための伴奏つき。" },
+    { day: 22, date: "2026-12-25", name: "試験管オルガンくん", icon: "🧪", color: "var(--sun)", repo: "shikenkan-organ-kun", url: "https://shikenkan-organ-kun.vercel.app",
+      desc: "試験管の水の量で音階を作って、きよしこの夜を演奏。「吹く」と「たたく」では、音の高い低いが逆になる？ 自分で調律もできて、本物で作るときの水の高さも出ます。" },
+    { day: 23, date: "2026-12-26", name: "雪の結晶育てくん", icon: "❄️", color: "var(--mint)", repo: "yuki-kessho-kun", url: "https://yuki-kessho-kun.vercel.app",
+      desc: "気温と水蒸気の地図をなぞって、雪の結晶を育てよう。枝・板・針・つづみ、8種類ぜんぶ見つかる？ 結晶の形から育った空気を当てる「天からの手紙」クイズつき。" },
+    { day: 24, date: "2026-12-27", name: "ヒントだけくん", icon: "🏮", color: "var(--peach)", repo: "hint-dake-kun", url: "https://hint-dake-kun.vercel.app",
+      desc: "答えは言わないよ。どこでつまずいたかを選ぶと、ちょうちんの子が「次に試すこと」を1つずつ照らします。4つ試してもだめなら、上手な聞き方の文も作れます。" },
+    { day: 25, date: "2026-12-28", name: "ことし成分表くん", icon: "🏷️", color: "var(--sun)", repo: "kotoshi-seibun-kun", url: "https://kotoshi-seibun-kun.vercel.app",
+      desc: "あなたの1年、何でできていた？ 出来事と「笑い・発見・ねばり」の粒を袋に入れると、お菓子の袋のうらのような成分表に。配合が近いのは、空気？ 10円玉？" },
+    { day: 26, date: "2026-12-29", name: "おもちふくらみくん", icon: "🍡", color: "var(--peach)", repo: "omochi-fukurami-kun", url: "https://omochi-fukurami-kun.vercel.app",
+      desc: "おもちは、なぜふくらむ？ 焼き方・火力・厚さ・切りこみを変えて焼いて、中をのぞいてみよう。ふくらみの主役は、空気？ 水蒸気？" },
+    { day: 27, date: "2026-12-30", name: "除夜の鐘ひびきくん", icon: "🔔", color: "var(--lav)", repo: "joyanokane-hibiki-kun", url: "https://joyanokane-hibiki-kun.vercel.app",
+      desc: "ゴーンのあとの「ワーン、ワーン」は、どこから来る？ 鐘の大きさ・厚さ・ゆがみを変えてついて、音の高さとうなりを波で見よう。耳でさがす「なぞの鐘」つき。" },
+    { day: 28, date: "2026-12-31", name: "初日の出どこからくん", icon: "🌅", color: "var(--peach)", repo: "hatsuhinode-kun", url: "https://hatsuhinode-kun.vercel.app",
+      desc: "初日の出は、何時に、どの方角から？ 場所・立つ高さ・まわりの山で変わる時刻をしらべよう。日本を進む「初日の出リレー」と、スマホで方角へ案内する方位磁針つき。" },
+  ];
+  // SEASON 0 = 予備実験（2026-12-04〜12-31）。SEASON 1 = 本実験（2027-01-01から、まず100日）。元日（日本時間）に自動で切り替わる
+  const S0 = { goal: 30 }, S1 = { start: "2027-01-01", goal: 100 };
+  const ELEMENTS = "H 水素,He ヘリウム,Li リチウム,Be ベリリウム,B ホウ素,C 炭素,N 窒素,O 酸素,F フッ素,Ne ネオン,Na ナトリウム,Mg マグネシウム,Al アルミニウム,Si ケイ素,P リン,S 硫黄,Cl 塩素,Ar アルゴン,K カリウム,Ca カルシウム,Sc スカンジウム,Ti チタン,V バナジウム,Cr クロム,Mn マンガン,Fe 鉄,Co コバルト,Ni ニッケル,Cu 銅,Zn 亜鉛,Ga ガリウム,Ge ゲルマニウム,As ヒ素,Se セレン,Br 臭素,Kr クリプトン,Rb ルビジウム,Sr ストロンチウム,Y イットリウム,Zr ジルコニウム,Nb ニオブ,Mo モリブデン,Tc テクネチウム,Ru ルテニウム,Rh ロジウム,Pd パラジウム,Ag 銀,Cd カドミウム,In インジウム,Sn スズ,Sb アンチモン,Te テルル,I ヨウ素,Xe キセノン,Cs セシウム,Ba バリウム,La ランタン,Ce セリウム,Pr プラセオジム,Nd ネオジム,Pm プロメチウム,Sm サマリウム,Eu ユウロピウム,Gd ガドリニウム,Tb テルビウム,Dy ジスプロシウム,Ho ホルミウム,Er エルビウム,Tm ツリウム,Yb イッテルビウム,Lu ルテチウム,Hf ハフニウム,Ta タンタル,W タングステン,Re レニウム,Os オスミウム,Ir イリジウム,Pt 白金,Au 金,Hg 水銀,Tl タリウム,Pb 鉛,Bi ビスマス,Po ポロニウム,At アスタチン,Rn ラドン,Fr フランシウム,Ra ラジウム,Ac アクチニウム,Th トリウム,Pa プロトアクチニウム,U ウラン,Np ネプツニウム,Pu プルトニウム,Am アメリシウム,Cm キュリウム,Bk バークリウム,Cf カリホルニウム,Es アインスタイニウム,Fm フェルミウム,Md メンデレビウム,No ノーベリウム,Lr ローレンシウム,Rf ラザホージウム,Db ドブニウム,Sg シーボーギウム,Bh ボーリウム,Hs ハッシウム,Mt マイトネリウム,Ds ダームスタチウム,Rg レントゲニウム,Cn コペルニシウム,Nh ニホニウム,Fl フレロビウム,Mc モスコビウム,Lv リバモリウム,Ts テネシン,Og オガネソン".split(",").map(x => x.split(" "));
+  // 原子番号 → 周期表の［行, 列］。ランタノイドは9行目、アクチノイドは10行目
+  const cellOf = z => {
+    if (z === 1) return [1, 1]; if (z === 2) return [1, 18];
+    if (z <= 10) return [2, z <= 4 ? z - 2 : z + 8]; if (z <= 18) return [3, z <= 12 ? z - 10 : z];
+    if (z <= 36) return [4, z - 18]; if (z <= 54) return [5, z - 36];
+    if (z <= 56) return [6, z - 54]; if (z <= 71) return [9, z - 54]; if (z <= 86) return [6, z - 68];
+    if (z <= 88) return [7, z - 86]; if (z <= 103) return [10, z - 86]; return [7, z - 100];
+  };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const TODAY = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); // 日本時間
+  $("tiles").innerHTML = TILES.map(t => {
+    const inner = `<svg viewBox="0 0 44 44" aria-hidden="true">${t.icon}</svg><b>${t.name}</b><span>${t.text}</span>`;
+    return t.url ? `<a class="tile" href="${t.url}" target="_blank" rel="noopener">${inner}</a>` : `<div class="tile">${inner}<em class="soon" style="font-style:normal">${TODAY > "2027-01-01" ? "準備中" : t.soon}</em></div>`;
+  }).join("");
+  $("sns").innerHTML = SNS.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join("");
+
+  const label = a => a.pre ? `はじまりの${a.pre}個目` : `SEASON ${a.s || 0} DAY ${String(a.day).padStart(2, "0")}`;
+  const card = (a, featured) => `
+    <article id="${a.repo}" class="app-card${featured ? " featured" : ""}">
+      ${featured ? '<span class="new-badge">きょうの1アプリ</span>' : ""}
+      <div class="a-top">
+        <div class="app-icon" style="background:${a.color}" aria-hidden="true">${a.icon}</div>
+        <div><div class="app-day">${label(a)} ・ ${a.date.slice(5).replace("-", "/")}</div><h3>${esc(a.name)}</h3></div>
+      </div>
+      <p>${esc(a.desc)}</p>
+      <div class="app-links">
+        <a class="open" href="${a.url}" target="_blank" rel="noopener">アプリをひらく</a>
+        <a class="code" href="https://github.com/Osaki-lab/${a.repo}" target="_blank" rel="noopener">コードを見る</a>
+      </div>
+    </article>`;
+  let countTimer = 0, countIO = null;
+  function renderApps(apps, today) {
+    const list = [...apps].sort((x, y) => y.date.localeCompare(x.date) || y.day - x.day), top = list[0];
+    $("cta").href = top.url; $("cta").target = "_blank"; $("cta").rel = "noopener";
+    $("cta").innerHTML = `<span class="ico" aria-hidden="true">${top.icon}</span><span><small>${top.date === today ? "きょうの1アプリ" : "最新の1アプリ"}</small>${esc(top.name)}</span>`;
+    $("labIcon").textContent = top.icon;
+    $("appFeatured").innerHTML = card(top, true);
+    $("appGrid").innerHTML = list.slice(1).map(a => card(a, false)).join("");
+    $("more").textContent = `${list.length}個ぜんぶ見る`;
+    const on = today >= S1.start, s1 = apps.filter(a => a.s === 1), done = Math.max(0, ...s1.map(a => a.day));
+    const goal = on ? S1.goal : S0.goal, day = on ? Math.max(1, done) : S0.goal;
+    $("appsHead").classList.toggle("s1", on);
+    $("seasonTag").textContent = on ? "SEASON 1" : "SEASON 0 ・ 予備実験";
+    $("seasonHead").textContent = !on ? "30個、達成。" : done >= goal ? "本実験、100日達成！" : done <= 1 ? "本実験、はじめます。" : "本実験、進行中。";
+    $("seasonLead").textContent = on ? "2027年1月1日から、まず100日。毎日ひとつ、理科室から新しいアプリ。" : "はじまりの2個と、12月4日から毎日ひとつ、28日。元日からは、本実験「SEASON 1」へ。";
+    $("dayD").hidden = !on; $("dayGoal").textContent = on ? " / " + goal : "個";
+    $("countNote").innerHTML = on
+      ? `<span class="nb">${done ? "2027.1.1 START" : "きょうの1アプリは、準備中"}</span><span class="nb">これまでに${apps.length}個を公開</span>`
+      : `<span class="nb">28日間、毎日公開</span><span class="nb">SEASON 1は 2027.1.1 START</span>`;
+    ["shelf", "ptable", "ptableNote"].forEach(id => $(id).hidden = !on);
+    if (on) {
+      // DAY = 原子番号。101〜118番は「その先」として点線で置く
+      const mark = (area, s) => `<span class="mark" style="grid-area:${area}" aria-hidden="true">${s}</span>`;
+      $("ptable").innerHTML = ELEMENTS.map(([sym, name], k) => {
+        const z = k + 1, a = s1.find(x => x.day === z), at = `grid-area:${cellOf(z).join("/")}`;
+        return a ? `<a href="${a.url}" target="_blank" rel="noopener" class="${z === done ? "latest" : ""}" style="${at};background:${a.color}" title="${z} ${name}：${esc(a.name)}" aria-label="DAY ${z} ${name} ${esc(a.name)}"><i>${z} ${sym}</i>${a.icon}</a>`
+          : `<span class="${z > goal ? "later" : ""}" style="${at}" title="${z} ${name}" aria-hidden="true"><i>${z}</i>${sym}</span>`;
+      }).join("") + mark("6/3", "＊") + mark("7/3", "＊＊") + mark("9/2", "＊") + mark("10/2", "＊＊");
+      const e = ELEMENTS[Math.min(day, 118) - 1];
+      $("ptableNote").innerHTML = `<b>DAY ${day} の元素は、${e[1]}（${e[0]}）。</b><br>1日1元素。アプリを公開するたびに、周期表がうまります。`
+        + `<br>100日目は${ELEMENTS[99][1]}（${ELEMENTS[99][0]}）。線だけのマスは、その先の元素です。`;
+    }
+    // 数字とフラスコの液をアニメーション
+    const liquid = $("liquid"), num = $("dayNum");
+    liquid.setAttribute("fill", on ? "#5df2c5" : "#ffd166");
+    clearInterval(countTimer); if (countIO) countIO.disconnect();
+    const io = countIO = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      liquid.style.transform = `translateY(${on && !done ? 100 : 92 - Math.min(1, day / goal) * 84}px)`;
+      let n = 0; countTimer = setInterval(() => { num.textContent = ++n; if (n >= day) clearInterval(countTimer); }, Math.min(90, 2500 / day));
+    });
+    io.observe(num);
+  }
+  const showAll = () => { $("appGrid").classList.add("all"); $("more").hidden = true; };
+  $("more").onclick = () => { const next = $("appGrid").children[6]; showAll(); next?.querySelector("a").focus({ preventScroll: true }); };
+
+  $("year").textContent = TODAY.slice(0, 4);
+  renderApps(APPS, TODAY);
+  // アプリごとの直リンク：アドレスの最後に #リポジトリ名（例 #hatsuhinode-kun）
+  function jumpToApp() {
+    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    document.querySelectorAll(".app-card.jump").forEach(c => c.classList.remove("jump"));
+    if (!el || !el.classList.contains("app-card")) return;
+    if (el.parentNode === $("appGrid")) showAll();
+    el.classList.add("jump");
+    el.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+  addEventListener("hashchange", jumpToApp);
+  addEventListener("load", jumpToApp);
+  jumpToApp();
+</script>
+</body>
+</html>
