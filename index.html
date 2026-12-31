@@ -229,11 +229,11 @@ footer { text-align: center; color: var(--sub); font-size: .88rem; padding: 0 0 
 </div>
 <script>
   // ===== リンク =====
-  // おしえば・note は、公開したら url を入れるだけで「1/1 START」の札が消えて押せるようになる
+  // おしえば・note は、公開したら url を入れるだけで「Coming soon」の札が消えて押せるようになる
   const TILES = [
-    { name: "おしえば", text: "作り方を、いちから学ぶ教材", url: "", soon: "1/1 START",
+    { name: "おしえば", text: "作り方を、いちから学ぶ教材", url: "", soon: "Coming soon",
       icon: '<rect width="44" height="44" rx="12" fill="#5df2c5"/><path d="M9 14q7-3 13 1v18q-6-4-13-1zM35 14q-7-3-13 1v18q6-4 13-1z" fill="none" stroke="#08281f" stroke-width="3" stroke-linejoin="round"/>' },
-    { name: "note", text: "作ってみた話を、毎日ひとつ", url: "", soon: "1/1 START",
+    { name: "note", text: "作ってみた話を、毎日ひとつ", url: "", soon: "Coming soon",
       icon: '<rect width="44" height="44" rx="12" fill="#fff"/><path d="M12 32l2-8 14-14 6 6-14 14z" fill="none" stroke="#0a1428" stroke-width="3" stroke-linejoin="round"/>' },
     { name: "理科のうた", text: "授業から生まれた曲を配信中", url: "https://www.youtube.com/channel/UCKJvKwLvNyE_fODFEbeWKYA",
       icon: '<rect width="44" height="44" rx="12" fill="#ff5d78"/><path d="M17 30V14l14-3v16" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="30" r="4" fill="#fff"/><circle cx="28" cy="27" r="4" fill="#fff"/>' },
@@ -325,7 +325,7 @@ footer { text-align: center; color: var(--sub); font-size: .88rem; padding: 0 0 
   const TODAY = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); // 日本時間
   $("tiles").innerHTML = TILES.map(t => {
     const inner = `<svg viewBox="0 0 44 44" aria-hidden="true">${t.icon}</svg><b>${t.name}</b><span>${t.text}</span>`;
-    return t.url ? `<a class="tile" href="${t.url}" target="_blank" rel="noopener">${inner}</a>` : `<div class="tile">${inner}<em class="soon" style="font-style:normal">${TODAY > "2027-01-01" ? "準備中" : t.soon}</em></div>`;
+    return t.url ? `<a class="tile" href="${t.url}" target="_blank" rel="noopener">${inner}</a>` : `<div class="tile">${inner}<em class="soon" style="font-style:normal">${t.soon}</em></div>`;
   }).join("");
   $("sns").innerHTML = SNS.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join("");
 
