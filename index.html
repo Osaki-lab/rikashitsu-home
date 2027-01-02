@@ -213,6 +213,7 @@ footer { text-align: center; color: var(--sub); font-size: .88rem; padding: 0 0 
 
     <section id="songs" class="songs">
       <h2 class="section-title">理科のうた</h2>
+      <div id="newSong" hidden>
       <p class="season-head">新曲</p>
       <div class="song song-new">
         <a class="jacket" href="https://distrokid.com/hyperfollow/af6aebf/YZo0nBIEPBS" target="_blank" rel="noopener" aria-label="「理科室、まだあいてます」の紹介ページを開く"><img src="jacket-madaaitemasu.jpg" alt="夜の理科室の窓に、後ろ姿の先生がいるジャケット" width="600" height="600" loading="lazy"></a>
@@ -224,6 +225,7 @@ footer { text-align: center; color: var(--sub); font-size: .88rem; padding: 0 0 
             <li><a href="https://distrokid.com/hyperfollow/af6aebf/YZo0nBIEPBS" target="_blank" rel="noopener">紹介ページ</a></li>
           </ul>
         </div>
+      </div>
       </div>
       <p class="season-head">きょうの1曲</p>
       <div class="song" id="song"></div>
@@ -386,6 +388,7 @@ footer { text-align: center; color: var(--sub); font-size: .88rem; padding: 0 0 
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const TODAY = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); // 日本時間
+  $("newSong").hidden = TODAY < "2027-01-03"; // 新曲の欄は1/3から出す
   $("tiles").innerHTML = TILES.map(t => {
     const inner = `<svg viewBox="0 0 44 44" aria-hidden="true">${t.icon}</svg><b>${t.name}</b><span>${t.text}</span>`;
     // 「1/1 START」は元日まで。「Coming soon」は url を入れるまで出す
